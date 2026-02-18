@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spendly — Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon" aria-hidden="true">◈</span>
+          <span class="logo-text">Spendly</span>
+        </div>
+        <div class="header-meta">
+          <span id="total-badge" class="total-badge" aria-live="polite">Loading…</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+
+      <!-- Hero / Stats -->
+      <section class="hero" aria-label="Summary statistics">
+        <div class="hero-text">
+          <h1>Track every<br/><em>rupee</em> spent.</h1>
+          <p>Simple, fast, and fuss-free expense management.</p>
+        </div>
+        <div class="hero-stats" id="hero-stats" aria-live="polite">
+          <div class="stat-card">
+            <span class="stat-label">This month</span>
+            <span class="stat-value" id="stat-month">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total entries</span>
+            <span class="stat-value" id="stat-count">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Categories</span>
+            <span class="stat-value" id="stat-cats">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connection error banner (hidden by default) -->
+      <div id="connection-error" class="connection-error hidden" role="alert">
+        <strong>⚠ Cannot connect to the backend.</strong>
+        Make sure the API is running on <code>http://localhost:3001</code>
+        and refresh this page.
+      </div>
+
+      <!-- Content grid -->
+      <div class="content-grid">
+
+        <!-- Add Expense Form -->
+        <aside class="form-panel">
+          <h2 class="panel-title">Add Expense</h2>
+
+          <!-- Success / error banner for the form -->
+          <div id="form-alert" class="form-alert hidden" role="alert" aria-live="polite"></div>
+
+          <form class="form-body" id="expense-form" novalidate>
+
+            <div class="form-field">
+              <label for="f-amount">Amount (₹) <span class="required">*</span></label>
+              <input
+                type="number"
+                id="f-amount"
+                name="amount"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+                autocomplete="off"
+                required
+              />
+              <span class="field-error" id="err-amount" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="f-category">Category <span class="required">*</span></label>
+              <div class="select-wrap">
+                <select id="f-category" name="category">
+                  <option value="">— Select a category —</option>
+                </select>
+              </div>
+              <input
+                type="text"
+                id="f-category-custom"
+                name="category_custom"
+                placeholder="Or type a custom category"
+                autocomplete="off"
+              />
+              <span class="field-error" id="err-category" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="f-description">Description</label>
+              <input
+                type="text"
+                id="f-description"
+                name="description"
+                placeholder="What was this for?"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="f-date">Date <span class="required">*</span></label>
+              <input type="date" id="f-date" name="date" required />
+              <span class="field-error" id="err-date" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btn-add">
+              <span id="btn-text">Add Expense</span>
+              <span id="btn-spinner" class="btn-spinner hidden" aria-hidden="true">…</span>
+            </button>
+
+          </form>
+        </aside>
+
+        <!-- Expenses List -->
+        <section class="list-panel" aria-label="Expense list">
+          <div class="list-header">
+            <h2 class="panel-title">All Expenses</h2>
+            <div class="list-controls">
+              <div class="filter-wrap">
+                <label for="filter-category" class="sr-only">Filter by category</label>
+                <select id="filter-category" title="Filter by category">
+                  <option value="">All categories</option>
+                </select>
+              </div>
+              <div class="sort-wrap">
+                <label for="sort-order" class="sr-only">Sort order</label>
+                <select id="sort-order" title="Sort order">
+                  <option value="date_desc">Newest first</option>
+                  <option value="date_asc">Oldest first</option>
+                  <option value="amount_desc">Highest amount</option>
+                  <option value="amount_asc">Lowest amount</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="expenses-container" aria-live="polite">
+            <div class="loading-state">
+              <div class="spinner" aria-hidden="true"></div>
+              <span>Loading expenses…</span>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /.content-grid -->
+
+    </div><!-- /.container -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Spendly © 2025 &nbsp;·&nbsp; API on <code>localhost:3001</code></span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
